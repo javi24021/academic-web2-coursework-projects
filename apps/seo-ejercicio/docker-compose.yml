@@ -1,0 +1,13 @@
+services:
+  seo-ejercicio:
+    build:
+      context: .
+      # red del host para bajar paquetes sin problemas de dns
+      network: host
+    container_name: seo-ejercicio
+    ports:
+      - "5177:5173"
+    volumes:
+      - ./src:/app/src
+      - ./index.html:/app/index.html
+    restart: unless-stopped
